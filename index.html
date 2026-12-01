@@ -876,10 +876,10 @@ function mountHomePicker(){
 }
 function home(){authorizedRecord=null;admin=false;step=0;reader=false;stampMode=false;app.className='';homePicker?.destroy();homePicker=mountHomePicker()}
 
-const titles=['','选一只白色信封。','把想说的话，写下来。','沿着纸边，慢慢折好。','贴一枚邮票，盖一个邮戳。'];
+const titles=['','选一只白色信封。','每一次敲击 都是向着你的 心的声音','沿着纸边，慢慢折好。','贴一枚邮票，盖一个邮戳。'];
 function progress(){return ['挑贺卡','选信封','写封信','装进信封','封口寄出'].map((s,i)=>`${i?'<i class="step-line"></i>':''}<button class="step ${step===i?'active':''}" data-step="${i}"><span>${i+1}</span>${s}</button>`).join('')}
 async function go(n){if(busy||navigating)return;if(n>=3&&!draft.body.trim())return toast('先写下你想说的话吧。');if(n===4&&!inserted)return toast('先折好信纸，再按按钮放入信封。');await transition(()=>{if(n===0)return home();if(n<3){foldTop=false;foldBottom=false;inserted=false}step=n;stampMode=false;render()})}
-function render(){reader=false;app.className='';app.innerHTML=`<section class="intro"><div><h1>${titles[step]}</h1></div><nav class="steps" aria-label="写信步骤">${progress()}</nav></section><section class="studio"><aside class="tools" id="tools"></aside><div class="table" id="table"><div id="workpiece" style="display:contents"></div></div></section><div class="workspace-foot"><div class="actions"><button class="secondary" id="prev">上一步</button><button class="primary" id="next">${step===1?'打开信纸':step===2?'写好了，折好装入':step===3?(inserted?'合上信封':foldTop&&foldBottom?'将信纸放入信封':'折好信纸'):'封好，生成收信链接'}</button></div></div>`;document.querySelectorAll('[data-step]').forEach(b=>b.onclick=()=>go(+b.dataset.step));$('#prev').onclick=()=>go(step-1);$('#next').onclick=()=>{if(step<3)go(step+1);else if(step===3){if(!foldTop||!foldBottom)foldPaper();else if(!inserted)insertPaper();else closeEnvelope()}else delivery()};renderTools();renderWork()}
+function render(){reader=false;app.className='';app.innerHTML=`<section class="intro"><div><h1>${translateUiText(titles[step])}</h1></div><nav class="steps" aria-label="写信步骤">${progress()}</nav></section><section class="studio"><aside class="tools" id="tools"></aside><div class="table" id="table"><div id="workpiece" style="display:contents"></div></div></section><div class="workspace-foot"><div class="actions"><button class="secondary" id="prev">上一步</button><button class="primary" id="next">${step===1?'打开信纸':step===2?'写好了，折好装入':step===3?(inserted?'合上信封':foldTop&&foldBottom?'将信纸放入信封':'折好信纸'):'封好，生成收信链接'}</button></div></div>`;document.querySelectorAll('[data-step]').forEach(b=>b.onclick=()=>go(+b.dataset.step));$('#prev').onclick=()=>go(step-1);$('#next').onclick=()=>{if(step<3)go(step+1);else if(step===3){if(!foldTop||!foldBottom)foldPaper();else if(!inserted)insertPaper();else closeEnvelope()}else delivery()};renderTools();renderWork()}
 function renderTools(){const t=$('#tools');if(step===1){t.innerHTML=`<h2 class="section-title">白色信封</h2><span class="tool-label">封口形状</span><div class="option-row"><button class="option ${draft.flap==='point'?'active':''}" data-flap="point">经典三角</button><button class="option ${draft.flap==='flat'?'active':''}" data-flap="flat">简洁平口</button></div><img class="selected-mini-cover" src="${draft.coverArt}" alt="已经挑选的贺卡原图"><button class="quiet" id="changeCard">回书架换一张</button>`;t.querySelectorAll('[data-flap]').forEach(b=>b.onclick=()=>{draft.flap=b.dataset.flap;persist();renderTools();renderWork()});$('#changeCard').onclick=()=>go(0)}else if(step===2){t.innerHTML=`<h2 class="section-title">写封信</h2><div class="writing-count" id="charCount">${draft.body.length} / 6,000</div>`;}else if(step===3){t.innerHTML=`<h2 class="section-title">折好这封信</h2><button class="secondary" id="foldButton" ${foldTop&&foldBottom?'disabled':''}>${foldTop&&foldBottom?'信纸已折好':'帮我折好信纸'}</button><button class="primary pack-insert-button" id="insertButton" ${!foldTop||!foldBottom||inserted?'disabled':''}>${inserted?'已经放入信封':'将信纸放入信封'}</button>`;$('#foldButton').onclick=foldPaper;$('#insertButton').onclick=insertPaper}else{t.innerHTML=`<h2 class="section-title">封口寄出</h2><span class="tool-label">挑一枚邮票</span><div class="stamps">${STAMP_ARTS.map((stamp,i)=>`<button class="stamp-choice ${stamp.ratio>1?'landscape':''} ${draft.stamp===i?'active':''}" data-stamp="${i}" ${stamp.data?'':'disabled'} aria-pressed="${draft.stamp===i}" aria-label="${stamp.name}">${stampArt(i)}</button>`).join('')}</div><span class="tool-label">手动盖邮戳</span><button class="secondary postmark-tool ${stampMode?'picked':''}" id="postmarkTool" aria-pressed="${stampMode}">${stampMode?'邮戳已拿起':'拿起邮戳'}</button><button class="quiet" id="markDefault">盖在邮票旁</button>${draft.postmark?'<button class="quiet" id="clearPostmark">清除邮戳，重新盖</button>':''}`;t.querySelectorAll('[data-stamp]').forEach(b=>b.onclick=()=>{draft.stamp=+b.dataset.stamp;persist();renderTools();renderWork()});bindToolDrag();$('#markDefault').onclick=()=>placePostmark(76,31);if($('#clearPostmark'))$('#clearPostmark').onclick=()=>{draft.postmark=null;persist();renderTools();renderWork()}}}
 function letterMarkup(read=false){const fields=read?`<div class="on-paper paper-to-name">${esc(draft.to)}</div><div class="on-paper paper-body-text">${esc(draft.body)}</div><div class="on-paper paper-from-name">${esc(draft.from)}</div>`:`<input class="on-paper paper-to-name" id="paperTo" maxlength="60" autocomplete="off" aria-label="To，收信人姓名"><textarea class="on-paper paper-body-text" id="letterBody" maxlength="6000" aria-label="信件正文" spellcheck="false"></textarea><input class="on-paper paper-from-name" id="paperFrom" maxlength="60" autocomplete="off" aria-label="Yours Truly，寄信人姓名">`;return `<article class="original-letter surface"><img class="letter-original" src="${draft.paperArt}" alt="你的原始信纸设计">${fields}</article>`}
 function layoutPaper(){const el=document.querySelector('.original-letter');if(!el||!el.clientWidth)return;setPaperInk(el);el.style.setProperty('--writing-line',el.clientWidth*100/1240+'px');el.style.setProperty('--writing-size',Math.max(matchMedia('(max-width:680px)').matches?16:14,Math.min(20,el.clientWidth*.033))+'px')}
@@ -1616,7 +1616,7 @@ const designerUiRows=[
   "하얀 봉투를 골라보세요."
  ],
  [
-  "每一次敲击 都是向着你的 心的声音。",
+  "每一次敲击 都是向着你的 心的声音",
   "Every keystroke is my heart reaching out to you.",
   "두드리는 모든 순간, 너를 향한 마음의 소리."
  ],
@@ -1792,8 +1792,9 @@ const designerUiRows=[
  ],
  [
   "每次输入 都是向着你的 心的声音",
-  "Every keystroke is my heart moving closer to yours.",
-  "한 글자 한 글자, 너를 향한 내 마음의 소리."
+  "Every keystroke is my heart reaching out to you.",
+  "두드리는 모든 순간, 너를 향한 마음의 소리.",
+  "每一次敲击 都是向着你的 心的声音"
  ],
  [
   "长信可在正文区域内轻轻滚动。",
