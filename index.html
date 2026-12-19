@@ -1,4 +1,4 @@
-<!doctype html><html lang="zh-CN"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no"><meta name="referrer" content="no-referrer"><meta name="theme-color" content="#f3f0e7"><meta name="description" content="见字如面，心意如初。"><title>Yours Truly · 素材管理</title><style>
+<!doctype html><html lang="zh-CN"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no"><meta name="referrer" content="no-referrer"><meta name="theme-color" content="#F8F9FA"><meta name="description" content="见字如面，心意如初。"><title>Yours Truly · 素材管理</title><style>
 .paper-scroll{position:relative;overflow:auto;overflow-x:hidden;scrollbar-width:none;overflow-anchor:none;-webkit-overflow-scrolling:touch}
 .paper-scroll::-webkit-scrollbar{display:none}
 .paper-face{position:relative}
@@ -309,6 +309,111 @@ html[data-field-active] textarea.on-paper{max-height:max(48px,calc(var(--visible
 .social-poster{display:block;max-width:100%;max-height:min(48vh,540px);margin:0 auto 14px;object-fit:contain}
 .social-poster[hidden],#posterStatus:empty{display:none}
 #coverActions{flex-wrap:wrap}
+/* Clean UI preview — visual-only; preserve artwork, typefaces and physics. */
+:root{
+  --ui-bg:#F8F9FA;
+  --ui-white:#FFFFFF;
+  --ui-ink:#1A1A1A;
+  --ui-muted:#6B7280;
+  --ui-line:#EAEAEA;
+  --ui-soft:#F3F4F6;
+  --ui-shadow:0 8px 30px rgba(0,0,0,.04);
+  --ui-paper-shadow:0 0 0 1px rgba(0,0,0,.055),0 8px 30px rgba(0,0,0,.07);
+  --ink:var(--ui-ink);--muted:var(--ui-muted);--deep:#42464D;
+}
+body{background-color:var(--ui-bg);background-image:none;color:var(--ui-ink)}
+header,.footer{background-color:var(--ui-white);border-color:var(--ui-line)}
+.brand{color:var(--ui-ink)}
+.brand small,.footer,.language-picker{color:var(--ui-muted)}
+button:focus-visible,input:focus-visible,textarea:focus-visible,select:focus-visible,[tabindex]:focus-visible{outline-color:#858B95}
+.nav button{background:var(--ui-white);border-color:var(--ui-line);color:#535862;border-radius:7px}
+.nav button[aria-pressed=true]{background:var(--ui-soft);border-color:#E0E2E5;color:var(--ui-ink)}
+.nav button:hover:not(:disabled){background:#EDEFF1}
+.language-picker select,.field input,.field select,.link-input,.catalog-admin select,.catalog-admin input:not([type=file]),.vault-form input{
+  background-color:var(--ui-white);border-color:#E0E2E5;color:var(--ui-ink);border-radius:6px;
+}
+.primary,.secondary{border-radius:6px;box-shadow:none}
+.primary{background:#242424;border-color:#242424;color:#FFF}
+.primary:hover:not(:disabled){background:#3E3E3E;border-color:#3E3E3E}
+.secondary,.picker-home button.secondary{background:var(--ui-white);border-color:#E0E2E5;color:#30343A}
+.secondary:hover:not(:disabled),.picker-home button.secondary:hover:not(:disabled){background:var(--ui-soft)}
+.quiet,.library-import-label{color:#555D67}
+.quiet:hover:not(:disabled),.library-import-label:hover{color:var(--ui-ink)}
+.shelf-title h1,.picker-home .shelf-title h1,.intro h1,.section-title,.tool-label,.modal-box h2{color:var(--ui-ink)}
+.shelf-title p,.shelf-kicker,.picker-home .shelf-kicker,.picker-home .shelf-title>p:last-child,.picker-status,.picker-gesture-note,.picker-home .picker-imports>p,
+.picker-import-theme,.designer-edition-note,.shelf-bottom p,.empty-shelf-label,.shelf-card-name,.intro p,.tools p,.hint,.table-note,.preview-caption,.writing-count,.fold-progress,.packing-hint,.status-copy,.status-copy span,.modal-box p,.volume-row,.field{color:var(--ui-muted)}
+.tools .small-note,.small-note,.designer-library-controls p{color:var(--ui-muted)!important}
+.picker-home .picker-theme{color:#565C64;border-radius:7px}
+.picker-home .picker-theme small{color:var(--ui-muted)}
+.picker-home .picker-theme[aria-pressed=true]{border-color:#E0E2E5;background:var(--ui-white);color:var(--ui-ink);box-shadow:0 2px 10px rgba(0,0,0,.025)}
+.picker-home .picker-card:focus-visible,.picker-home .picker-theme:focus-visible,.pull-card:focus-visible,.designer-pack .fold-sheet:focus-visible{outline-color:#858B95}
+.picker-home .picker-card,.shelf-card,.card-preview,.card-preview.natural-card,.original-letter,.paper-preview,.letter{box-shadow:var(--ui-paper-shadow)}
+.shelf-card:hover,.shelf-card:focus-visible{box-shadow:0 0 0 1px rgba(0,0,0,.07),0 12px 34px rgba(0,0,0,.10)}
+.picker-empty-face,.shelf-import{background:var(--ui-white);border-color:#E0E2E5;color:var(--ui-muted)}
+.picker-empty-plus,.shelf-import small{color:var(--ui-muted)}
+.picker-home .picker-imports,.designer-library-controls{border-color:var(--ui-line)}
+.picker-home .managed-paper-preview{box-shadow:0 2px 8px rgba(0,0,0,.05)}
+.picker-import-theme select{background-color:var(--ui-white);border-color:#E0E2E5;color:#42464D;background-image:linear-gradient(45deg,transparent 50%,#777D85 50%),linear-gradient(135deg,#777D85 50%,transparent 50%)}
+.picker-home .picker-delete-cover{color:#9B4848}
+.upload-label,.shelf-upload-controls .upload-label{background:var(--ui-white);border-color:#DADDE1;color:#555D67;border-radius:6px}
+.upload-label:hover{background:var(--ui-soft)}
+.upload-label:focus-within{outline-color:#858B95}
+.wood-shelf{background:#E5E7EB;box-shadow:0 3px 12px rgba(0,0,0,.04)}
+.wood-shelf:before{background:#F1F2F4;border-bottom-color:#E5E7EB}
+.wood-shelf:after{background:rgba(0,0,0,.045)}
+.studio,.catalog-admin{background:var(--ui-white);border-color:var(--ui-line);box-shadow:var(--ui-shadow);border-radius:8px}
+.catalog-admin{color:var(--ui-ink)}
+.tools{background:var(--ui-white);border-color:var(--ui-line)}
+.table{background-color:var(--ui-bg);background-image:none}
+.step{color:var(--ui-muted)}
+.step span{border-color:#DADDE1;color:#555D67}
+.step.active{color:var(--ui-ink)}
+.step.active span{background:#242424;border-color:#242424;color:white}
+.step-line{background:#E0E2E5}
+.option,.font-option,.view-switch,.decor-buttons button{background:var(--ui-soft);border-color:var(--ui-line);color:#535862;border-radius:6px}
+.option.active,.font-option.active,.postmark-tool.picked{background:var(--ui-white);border-color:#9CA3AF;color:var(--ui-ink)}
+.view-switch button{color:var(--ui-muted)}
+.view-switch button.active{background:var(--ui-white);color:var(--ui-ink)}
+.card-choice{color:var(--ui-muted)}
+.card-choice.active{color:var(--ui-ink)}
+.card-thumb{background:var(--ui-white);border-color:#F3F4F6;box-shadow:var(--ui-shadow)}
+.card-choice.active .card-thumb,.stamp-choice.active,.stamp-choice[aria-pressed=true]{outline-color:#9299A3}
+.card-shadow{background:rgba(0,0,0,.045)}
+.paper-preview,.letter:not(.has-art){background-color:var(--ui-white)}
+.letter.has-art{background-color:var(--ui-white)}
+/* Do not change original artwork or per-paper ink, line-height or geometry. */
+.on-paper:focus{outline-color:#BFC5CD;background:rgba(255,255,255,.035)}
+.paper-body-text{scrollbar-color:#D5D8DD transparent}
+.on-paper::-webkit-scrollbar-thumb{background:#D5D8DD}
+.letter textarea::placeholder{color:#9399A2}
+.white-envelope{background:var(--ui-white);box-shadow:var(--ui-paper-shadow)}
+.white-envelope .env-lining{background:#F2F3F5}
+.white-envelope .env-flap{background:linear-gradient(155deg,#FFF,#F5F6F7)}
+.env-pocket{filter:drop-shadow(0 -1px 1px rgba(0,0,0,.10))}
+.white-envelope .env-address{color:#535862}
+.white-envelope .env-address small,.stamp-unavailable{color:var(--ui-muted)}
+.stamp-unavailable{border-color:#DADDE1}
+.stamp-choice:hover:not(:disabled){background:#F3F4F6}
+.fold-sheet .panel.fold-panel{box-shadow:0 2px 3px rgba(0,0,0,.055)}
+.fold-handle,.pull-tab{color:#555D67;background:#FFFFFFE6;border-color:#DADDE1;box-shadow:0 2px 8px rgba(0,0,0,.035)}
+.drop-target{border-color:#C6CBD2;background:rgba(243,244,246,.35);color:var(--ui-muted)}
+.modal{background:rgba(26,26,26,.15)}
+.modal-box{background:var(--ui-white);border-color:var(--ui-line);border-radius:10px;box-shadow:0 20px 64px rgba(0,0,0,.09)}
+.modal-close{color:var(--ui-muted)}
+.volume-row input{accent-color:#242424}
+#toast{background:#242424;color:#FFF;box-shadow:0 4px 18px rgba(0,0,0,.08);border-radius:8px}
+.pair-file,.admin-transfer{border-color:var(--ui-line)}
+/* Small spacing adjustments only outside gesture and paper geometry. */
+@media(min-width:801px){
+  .picker-home .shelf-title{margin-bottom:30px}
+  .picker-home .picker-imports{padding-top:28px}
+  .intro{padding-block:28px 24px}
+  .tools{padding:26px 22px}
+  .workspace-foot{padding-block:22px 28px}
+}
+@media(max-width:680px){
+  .workspace-foot{background:#F8F9FAEF;border-top-color:var(--ui-line)}
+}
 </style><!-- FONT LICENSES
 Special Elite / Astigmatic — Apache License 2.0
 Apache License
